@@ -66,7 +66,7 @@
                  }
              }"
              x-init="initSlideshow()">
-             
+
             <div class="relative group overflow-hidden rounded-3xl shadow-2xl border border-slate-200 dark:border-white/20 aspect-[4/3]">
                 <template x-for="(slide, index) in slides" :key="index">
                     <div x-show="activeSlide === index"
@@ -121,8 +121,8 @@
                     }
                 }
                 $totalTugas = isset($tugasList) ? count($tugasList) : \App\Models\Tugas::count();
-                $gurus = \App\Models\Guru::all(); 
-                $prestasis = \App\Models\Prestasi::all(); 
+                $gurus = \App\Models\Guru::all();
+                $prestasis = \App\Models\Prestasi::all();
             @endphp
 
             <!-- PANEL PROFIL -->
@@ -197,7 +197,7 @@
                                 'text-red-500 dark:text-red-400 font-black': isNationalHoliday(date),
                                 'text-sky-500 dark:text-sky-400 font-black': isSpecialDay(date)
                             }"></span>
-                            
+
                             <!-- Indikator Titik (Hari Minggu bersih tanpa titik merah libur ganda) -->
                             <div class="absolute bottom-0.5 flex gap-0.5">
                                 <span x-show="hasTask(date)" class="w-1.5 h-1.5 rounded-full" :class="isSelected(date) ? 'bg-slate-950' : 'bg-red-500'"></span>
@@ -223,7 +223,7 @@
                             <span x-text="selectedHolidayName"></span>
                         </div>
                     </template>
-                    
+
                     <div class="space-y-2 max-h-40 overflow-y-auto pr-1">
                         <template x-for="task in selectedTasks" :key="task.id">
                             <a :href="'{{ route('tugas.index') }}?highlight=' + task.id" class="block p-3 bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 rounded-2xl transition space-y-1 group">
@@ -234,7 +234,7 @@
                                 <p class="text-xs font-bold text-slate-800 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition truncate" x-text="task.judul_tugas"></p>
                             </a>
                         </template>
-                        
+
                         <template x-if="selectedTasks.length === 0 && !selectedHolidayName">
                             <div class="text-center py-4 text-slate-500 dark:text-slate-400 text-[11px] italic bg-slate-50 dark:bg-white/5 rounded-2xl border border-slate-200 dark:border-white/10">
                                 Tidak ada jadwal tugas / agenda pada tanggal ini.
@@ -439,7 +439,7 @@
                  x-transition:leave-end="opacity-0 scale-95"
                  class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto"
                  style="display: none;">
-                
+
                 <div @click.away="activeModal = null" class="bg-white dark:bg-slate-900 border border-emerald-500/40 w-full max-w-md rounded-[2.5rem] p-6 md:p-8 shadow-2xl relative space-y-6 text-slate-800 dark:text-white overflow-y-auto max-h-[90vh] my-auto">
                     <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -506,7 +506,7 @@
             <span class="text-xl">👩‍🏫</span>
             <h2 class="text-lg font-bold text-white tracking-tight">Daftar Guru Pengajar</h2>
         </div>
-        
+
         <!-- Tombol Tambah Guru (Hanya untuk Admin) -->
         @if(auth()->check() && auth()->user()->role == 'admin')
             <a href="{{ route('guru.create') }}" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-xs shadow transition flex items-center gap-1.5">
@@ -584,8 +584,8 @@
             fetchHolidays() {
                 fetch(`/api/holidays?year=${this.year}`)
                     .then(res => res.json())
-                    .then(data => { 
-                        this.holidays = data; 
+                    .then(data => {
+                        this.holidays = data;
                     })
                     .catch(err => console.error("Gagal memuat hari libur:", err));
             },
@@ -674,5 +674,20 @@
             get selectedDateFormatted() { return `${this.selectedDay} ${this.monthNames[this.month]} ${this.year}`; }
         }
     }
+</script>
+
+<script>
+    // 1. Saat halaman dimuat kembali, langsung kembalikan posisi scroll seketika
+    if (sessionStorage.getItem('scrollpos')) {
+        window.scrollTo(0, sessionStorage.getItem('scrollpos'));
+        sessionStorage.removeItem('scrollpos');
+    }
+
+    // 2. Simpan posisi scroll persis saat tombol submit/perbarui ditekan
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', function() {
+            sessionStorage.setItem('scrollpos', window.scrollY);
+        });
+    });
 </script>
 @endsection

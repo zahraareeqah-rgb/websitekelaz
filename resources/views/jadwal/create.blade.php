@@ -7,7 +7,7 @@
         <div>
             <span class="bg-white/20 text-white text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-md">Panel Admin</span>
             <h1 class="text-2xl md:text-3xl font-bold mt-2">Tambah Jadwal Pelajaran ➕</h1>
-            <p class="text-blue-100 text-xs md:text-sm mt-1">Pilih guru pengajar dan mata pelajaran akan terisi otomatis.</p>
+            <p class="text-blue-100 text-xs md:text-sm mt-1">Pilih guru pengajar dan mata pelajaran akan terisi otomatis (Minggu ke-{{ request('minggu_ke', 1) }}).</p>
         </div>
     </div>
 
@@ -25,6 +25,9 @@
 
         <form action="{{ route('jadwal.store') }}" method="POST" class="space-y-5 text-xs">
             @csrf
+
+            <!-- INPUT HIDDEN UNTUK MENANGKAP MINGGU KE- BERAPA -->
+            <input type="hidden" name="minggu_ke" value="{{ request('minggu_ke', 1) }}">
 
             <!-- Pilih Guru Pengajar -->
             <div>
@@ -76,7 +79,7 @@
 
             <!-- Tombol Aksi -->
             <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
-                <a href="{{ route('jadwal.index') }}" class="flex-1 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-2xl text-center transition">Batal</a>
+                <a href="{{ route('jadwal.index', ['minggu_ke' => request('minggu_ke', 1)]) }}" class="flex-1 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-2xl text-center transition">Batal</a>
                 <button type="submit" class="flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-2xl shadow-lg transition">Simpan Jadwal</button>
             </div>
         </form>
@@ -88,7 +91,7 @@
     document.getElementById('guru_select').addEventListener('change', function() {
         var selectedOption = this.options[this.selectedIndex];
         var mapelId = selectedOption.getAttribute('data-mapel-id');
-        
+
         var mapelSelect = document.getElementById('mapel_select');
         if (mapelId) {
             mapelSelect.value = mapelId;

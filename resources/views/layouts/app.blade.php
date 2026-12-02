@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="id" 
-      x-data="{ 
-          logoutModal: false, 
-          userMenuOpen: false 
+<html lang="id"
+      x-data="{
+          logoutModal: false,
+          userMenuOpen: false
       }">
 
 <head>
@@ -374,4 +374,5 @@
     </div>
 
 </body>
+
 </html>

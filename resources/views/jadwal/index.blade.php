@@ -31,11 +31,6 @@
                     <span class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Navigasi Siklus</span>
                     <h3 class="text-white font-bold text-base">Pilih Minggu Pembelajaran</h3>
                 </div>
-                @if(auth()->check() && auth()->user()->role === 'admin')
-                    <a href="{{ route('jadwal.create') }}" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-2xl shadow-lg transition text-xs tracking-wider uppercase">
-                        + Tambah Jadwal Baru
-                    </a>
-                @endif
             </div>
 
             <!-- Grid Pilihan Minggu (1 - 6) -->
@@ -114,8 +109,9 @@
                         <h3 class="font-black text-white text-2xl mt-2">Jadwal Hari {{ $selectedHari }}</h3>
                     </div>
                     @if(auth()->check() && auth()->user()->role === 'admin')
-                        <a href="{{ route('jadwal.create') }}" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-xs shadow transition">
-                            + Tambah Jadwal
+                        <!-- Tombol Tambah Jadwal Baru dengan Parameter Minggu & Hari -->
+                        <a href="{{ route('jadwal.create', ['minggu_ke' => $selectedMinggu, 'hari' => $selectedHari]) }}" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-xs shadow transition flex items-center gap-1.5">
+                            <span>+</span> Tambah Jadwal Baru
                         </a>
                     @endif
                 </div>
@@ -124,7 +120,7 @@
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs text-slate-200">
                             <thead class="bg-white/10 text-slate-300 uppercase tracking-wider border-b border-white/15">
-                                `<tr>
+                                <tr>
                                     <th class="p-4 rounded-l-2xl">Jam Pelajaran</th>
                                     <th class="p-4">Mata Pelajaran</th>
                                     <th class="p-4">Guru Pengajar</th>
